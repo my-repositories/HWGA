@@ -29,11 +29,17 @@ public class Program(TextWriter output) : BaseProgram(output)
 
         var responses = await Task.WhenAll(tasks);
 
-        await Output.WriteLineAsync($"Получено {responses.Length} ответов:");
-        foreach (var (id, resp) in ids.Zip(responses))
+        bool ok = true;
+        for (int i = 0; i < ids.Length; i++)
         {
-            await Output.WriteLineAsync($"  {id} → {resp.UserName}");
+            var match = responses[i].Id == ids[i];
+            await Output.WriteLineAsync(
+                $"[{i}] expected={ids[i]:N}  got={responses[i].Id:N}  {(match ? "OK" : "FAIL")}"
+            );
+            if (!match) ok = false;
         }
+
+        await Output.WriteLineAsync(ok ? "All passed." : "Some failed.");
 
         cts.Cancel();
         try { await readTask; }
