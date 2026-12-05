@@ -22,7 +22,7 @@
 | Theme03.Parallel | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
 | Theme04.Multithreading | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
 | Theme05.Concurrent | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
-| Theme06.RequestMultiplexing | 0/0 | 0/0 | 1/1 | 🟡 0/1 |
+| Theme06.RequestMultiplexing | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
 <!-- PROGRESS_TABLE_END -->
 
 **Обозначения:**
