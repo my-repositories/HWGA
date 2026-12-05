@@ -13,7 +13,7 @@ public class ThemeProgressTests
         {
             { "Easy", new DifficultyStats(2, 2) },
             { "Medium", new DifficultyStats(1, 3) },
-            { "Hard", new DifficultyStats(0, 1) }
+            { "Hard", new DifficultyStats(0, 1) },
         };
         var sut = new ThemeProgress("Theme01", stats);
 
@@ -30,7 +30,7 @@ public class ThemeProgressTests
         var stats = new Dictionary<string, DifficultyStats>
         {
             { "Easy", new DifficultyStats(1, 1) },
-            { "Hard", new DifficultyStats(5, 5) }
+            { "Hard", new DifficultyStats(5, 5) },
         };
         var sut = new ThemeProgress("Theme02", stats);
 
@@ -44,7 +44,7 @@ public class ThemeProgressTests
         // Arrange
         var stats = new Dictionary<string, DifficultyStats>
         {
-            { "Easy", new DifficultyStats(0, 0) }
+            { "Easy", new DifficultyStats(0, 0) },
         };
         var sut = new ThemeProgress("Empty", stats);
 

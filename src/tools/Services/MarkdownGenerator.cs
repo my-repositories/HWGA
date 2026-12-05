@@ -10,7 +10,9 @@ public class MarkdownGenerator() : IMarkdownGenerator
     {
         var sb = new StringBuilder();
         sb.Append("| Тема | ").AppendJoin(" | ", levels).AppendLine(" | Status |");
-        sb.Append("| :--- | ").AppendJoin(" | ", Enumerable.Repeat(":---:", levels.Length)).AppendLine(" | :--- |");
+        sb.Append("| :--- | ")
+            .AppendJoin(" | ", Enumerable.Repeat(":---:", levels.Length))
+            .AppendLine(" | :--- |");
 
         foreach (var t in themes)
         {

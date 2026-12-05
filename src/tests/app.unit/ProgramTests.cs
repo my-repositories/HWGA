@@ -1,7 +1,6 @@
 using HWGA.Core;
 using NSubstitute;
 
-
 namespace HWGA.Tests.Unit;
 
 public class ProgramTests

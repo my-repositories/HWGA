@@ -1,7 +1,7 @@
-using NSubstitute;
 using FluentAssertions;
 using HWGA.ReadmeUpdater.Abstractions;
 using HWGA.ReadmeUpdater.Strategies;
+using NSubstitute;
 
 namespace HWGA.ReadmeUpdater.Tests.Unit.Strategies;
 

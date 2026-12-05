@@ -1,7 +1,7 @@
+using System.Text;
+using FluentAssertions;
 using HWGA.Core;
 using NSubstitute;
-using FluentAssertions;
-using System.Text;
 
 namespace HWGA.Tests.Unit;
 
@@ -22,11 +22,7 @@ public class AppTests
         _reader = Substitute.For<TextReader>();
     }
 
-    private App CreateSut() => new App(
-        _typeProvider, 
-        _writer, 
-        _reader, 
-        factory: t => _mockProgram);
+    private App CreateSut() => new App(_typeProvider, _writer, _reader, factory: t => _mockProgram);
 
     [Fact]
     public async Task StartProgram_ShouldRunProgram_WhenValidNumberProvided()
@@ -57,7 +53,7 @@ public class AppTests
 
         // Assert
         await _mockProgram.DidNotReceive().Start();
-        
+
         var output = _outputBuffer.ToString();
         output.Should().Contain("Incorrect id!");
     }

@@ -15,7 +15,7 @@ public class HardHelloWorldIntegrationTests
         var helloWorld = factory.CreateHelloWorld();
         using var outputStream = new StringWriter();
         var strategy = new PrintStrategyImplementation(outputStream);
-        
+
         // 2. Act
         var setupStatus = strategy.SetupPrinting();
         var messageObj = helloWorld.GetHelloWorld();
@@ -33,16 +33,14 @@ public class HardHelloWorldIntegrationTests
     {
         // Arrange
         var helloWorld = HelloWorldFactory.Instance.CreateHelloWorld();
-        
+
         // Act
         var strategy = helloWorld.GetPrintStrategy();
         var content = helloWorld.GetHelloWorld();
 
         // Assert
-        strategy.Should().NotBeNull()
-                .And.BeOfType<PrintStrategyImplementation>();
-                
-        content.Should().NotBeNull()
-               .And.BeOfType<HelloWorldStringImplementation>();
+        strategy.Should().NotBeNull().And.BeOfType<PrintStrategyImplementation>();
+
+        content.Should().NotBeNull().And.BeOfType<HelloWorldStringImplementation>();
     }
 }

@@ -5,16 +5,16 @@ using HWGA.ReadmeUpdater.Strategies;
 namespace HWGA.ReadmeUpdater;
 
 public class Program(
-    IFileService fileService, 
+    IFileService fileService,
     Func<ITaskResolutionStrategy, string[], ITaskScanner> scannerFactory,
-    IMarkdownGenerator generator)
+    IMarkdownGenerator generator
+)
 {
     public static void Main(string[]? args = null)
     {
         var root = FileService.FindProjectRoot("*.slnx");
-        
-        var program = new Program
-        (
+
+        var program = new Program(
             new FileService(),
             (strategy, levels) => new TaskScanner(strategy, levels),
             new MarkdownGenerator()
@@ -33,11 +33,11 @@ public class Program(
         );
 
         var scanner = scannerFactory(strategy, levels);
-        
+
         var themes = scanner.ScanThemes(rootPath);
         var table = generator.GenerateTable(themes, levels);
         var readmePath = Path.Combine(rootPath, "README.md");
-        
+
         fileService.UpdateReadmeTable(readmePath, table);
     }
 }

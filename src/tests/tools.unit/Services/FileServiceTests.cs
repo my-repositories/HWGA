@@ -18,7 +18,8 @@ public class FileServiceTests : IDisposable
     public void UpdateReadmeTable_ShouldReplaceContentBetweenMarkers()
     {
         // Arrange
-        const string initial = "Intro\n<!-- PROGRESS_TABLE_START -->old<!-- PROGRESS_TABLE_END -->\nOutro";
+        const string initial =
+            "Intro\n<!-- PROGRESS_TABLE_START -->old<!-- PROGRESS_TABLE_END -->\nOutro";
         const string newTable = "| New | Table |";
         File.WriteAllText(_tempFile, initial);
 
@@ -29,7 +30,9 @@ public class FileServiceTests : IDisposable
         var result = File.ReadAllText(_tempFile);
         result.Should().Contain("Intro");
         result.Should().Contain("Outro");
-        result.Should().Contain($"<!-- PROGRESS_TABLE_START -->\n{newTable}\n<!-- PROGRESS_TABLE_END -->");
+        result
+            .Should()
+            .Contain($"<!-- PROGRESS_TABLE_START -->\n{newTable}\n<!-- PROGRESS_TABLE_END -->");
         result.Should().NotContain("old");
     }
 
@@ -45,7 +48,8 @@ public class FileServiceTests : IDisposable
     public void UpdateReadmeTable_ShouldHandleEmptyContentBetweenMarkers()
     {
         // Arrange
-        const string initial = "Start\n<!-- PROGRESS_TABLE_START --><!-- PROGRESS_TABLE_END -->\nEnd";
+        const string initial =
+            "Start\n<!-- PROGRESS_TABLE_START --><!-- PROGRESS_TABLE_END -->\nEnd";
         const string newTable = "Content";
         File.WriteAllText(_tempFile, initial);
 
@@ -54,7 +58,9 @@ public class FileServiceTests : IDisposable
 
         // Assert
         var result = File.ReadAllText(_tempFile);
-        result.Should().Contain($"<!-- PROGRESS_TABLE_START -->\n{newTable}\n<!-- PROGRESS_TABLE_END -->");
+        result
+            .Should()
+            .Contain($"<!-- PROGRESS_TABLE_START -->\n{newTable}\n<!-- PROGRESS_TABLE_END -->");
     }
 
     [Fact]
@@ -72,6 +78,7 @@ public class FileServiceTests : IDisposable
 
     public void Dispose()
     {
-        if (File.Exists(_tempFile)) File.Delete(_tempFile);
+        if (File.Exists(_tempFile))
+            File.Delete(_tempFile);
     }
 }

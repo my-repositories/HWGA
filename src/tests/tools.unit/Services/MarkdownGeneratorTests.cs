@@ -37,7 +37,7 @@ public class MarkdownGeneratorTests
         {
             { "Easy", new DifficultyStats(1, 1) },
             { "Medium", new DifficultyStats(0, 2) },
-            { "Hard", new DifficultyStats(0, 0) }
+            { "Hard", new DifficultyStats(0, 0) },
         };
         var themes = new[] { new ThemeProgress("Theme01.Test", stats) };
 
@@ -56,7 +56,7 @@ public class MarkdownGeneratorTests
         {
             { "Easy", new DifficultyStats(1, 1) },
             { "Medium", new DifficultyStats(1, 1) },
-            { "Hard", new DifficultyStats(1, 1) }
+            { "Hard", new DifficultyStats(1, 1) },
         };
         var themes = new[] { new ThemeProgress("Theme02.Done", stats) };
 

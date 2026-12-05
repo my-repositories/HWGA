@@ -10,7 +10,13 @@ public class App : IApp
     private readonly TextWriter _output;
     private readonly TextReader _input;
 
-    public App(ITypeProvider typeProvider, TextWriter output, TextReader input, string[]? commandsForTerminate = null, Func<Type, IProgram>? factory = null)
+    public App(
+        ITypeProvider typeProvider,
+        TextWriter output,
+        TextReader input,
+        string[]? commandsForTerminate = null,
+        Func<Type, IProgram>? factory = null
+    )
     {
         _output = output;
         _input = input;
@@ -18,7 +24,7 @@ public class App : IApp
         _programTypesList = typeProvider.GetProgramTypes();
         _factory = factory ?? (t => (IProgram)Activator.CreateInstance(t, _output));
     }
-    
+
     public async Task StartProgram(string programName)
     {
         if (!TryParseProgramName(programName, out var programType))
@@ -26,19 +32,21 @@ public class App : IApp
             await _output.WriteLineAsync("Incorrect id!");
             return;
         }
-        
+
         var program = _factory(programType);
         await program.Start();
     }
-    
+
     public async Task<string> AskProgramName()
     {
         await _output.WriteLineAsync(Environment.NewLine + "Enter a number of program:");
         await PrintAllPrograms();
-        await _output.WriteLineAsync("Or type one of command to exit: " + string.Join(", ", _commandsForTerminate));
+        await _output.WriteLineAsync(
+            "Or type one of command to exit: " + string.Join(", ", _commandsForTerminate)
+        );
         return _input.ReadLine()?.Trim().ToLower() ?? "";
     }
-    
+
     private async Task PrintAllPrograms()
     {
         var programList = _programTypesList.ToList();
@@ -47,7 +55,7 @@ public class App : IApp
             await _output.WriteLineAsync($"{1 + i} - {programList[i]}");
         }
     }
-    
+
     private bool TryParseProgramName(string name, out Type? type)
     {
         if (int.TryParse(name, out var num))
@@ -60,7 +68,9 @@ public class App : IApp
             type = _programTypesList[num - 1];
             return true;
         }
-        type = _programTypesList.FirstOrDefault(x => x!.FullName!.Equals(name, StringComparison.OrdinalIgnoreCase));
+        type = _programTypesList.FirstOrDefault(x =>
+            x!.FullName!.Equals(name, StringComparison.OrdinalIgnoreCase)
+        );
         return type != null;
     }
 }

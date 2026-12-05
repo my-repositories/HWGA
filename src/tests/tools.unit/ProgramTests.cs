@@ -1,7 +1,7 @@
+using FluentAssertions;
 using HWGA.ReadmeUpdater.Abstractions;
 using HWGA.ReadmeUpdater.Models;
 using NSubstitute;
-using FluentAssertions;
 
 namespace HWGA.ReadmeUpdater.Tests.Unit;
 
@@ -17,12 +17,7 @@ public class ProgramTests
         _fileService = Substitute.For<IFileService>();
         _generator = Substitute.For<IMarkdownGenerator>();
         _scanner = Substitute.For<ITaskScanner>();
-        _sut = new Program
-        (
-            _fileService, 
-            (strategy, levels) => _scanner, 
-            _generator
-        );
+        _sut = new Program(_fileService, (strategy, levels) => _scanner, _generator);
     }
 
     [Fact]
@@ -31,9 +26,9 @@ public class ProgramTests
         // Arrange
         const string root = "/fake/root";
         string[] levels = ["Easy", "Hard"];
-        var fakeThemes = new List<ThemeProgress> 
-        { 
-            new("Theme01", new Dictionary<string, DifficultyStats>()) 
+        var fakeThemes = new List<ThemeProgress>
+        {
+            new("Theme01", new Dictionary<string, DifficultyStats>()),
         };
 
         _scanner.ScanThemes(root).Returns(fakeThemes);
@@ -45,17 +40,16 @@ public class ProgramTests
         // Assert
         _scanner.Received(1).ScanThemes(root);
         _generator.Received(1).GenerateTable(fakeThemes, levels);
-        _fileService.Received(1).UpdateReadmeTable(
-            Path.Combine(root, "README.md"), 
-            "| Fake | Table |"
-        );
+        _fileService
+            .Received(1)
+            .UpdateReadmeTable(Path.Combine(root, "README.md"), "| Fake | Table |");
     }
 
     [Fact]
     public void Run_ShouldBuildStrategiesInternaly()
     {
         var action = () => _sut.Run("/any", ["Easy"]);
-        
+
         action.Should().NotThrow();
     }
 }

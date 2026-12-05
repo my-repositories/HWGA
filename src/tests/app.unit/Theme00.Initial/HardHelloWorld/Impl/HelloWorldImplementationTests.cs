@@ -1,7 +1,7 @@
-using NSubstitute;
 using FluentAssertions;
 using HWGA.Theme00.Initial.HardHelloWorld.Impl;
 using HWGA.Theme00.Initial.HardHelloWorld.Interfaces;
+using NSubstitute;
 
 namespace HWGA.Theme00.Initial.HardHelloWorld.Tests;
 
@@ -16,8 +16,7 @@ public class HelloWorldImplementationTests
         var result = _sut.GetHelloWorld();
 
         // Assert
-        result.Should().NotBeNull()
-              .And.BeOfType<HelloWorldStringImplementation>();
+        result.Should().NotBeNull().And.BeOfType<HelloWorldStringImplementation>();
     }
 
     [Fact]
@@ -27,9 +26,8 @@ public class HelloWorldImplementationTests
         var result = _sut.GetPrintStrategy();
 
         // Assert
-        result.Should().NotBeNull()
-              .And.BeAssignableTo<IPrintStrategy>();
-        
+        result.Should().NotBeNull().And.BeAssignableTo<IPrintStrategy>();
+
         // Assert
         result.Should().BeOfType<PrintStrategyImplementation>();
     }
@@ -56,7 +54,8 @@ public class HelloWorldImplementationTests
     public void FullFlow_Integration_ShouldWorkWithoutExceptions()
     {
         // Act & Assert
-        var action = () => {
+        var action = () =>
+        {
             var strategy = _sut.GetPrintStrategy();
             var str = _sut.GetHelloWorld();
             _sut.Print(strategy, str);

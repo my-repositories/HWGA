@@ -8,7 +8,7 @@ public class TestExistenceStrategy(string testsPath) : ITaskResolutionStrategy
     {
         var expectedPath = Path.Combine(testsPath, themeName, taskName);
 
-        return Directory.Exists(expectedPath) && 
-               Directory.EnumerateFiles(expectedPath, "*.cs", SearchOption.AllDirectories).Any();
+        return Directory.Exists(expectedPath)
+            && Directory.EnumerateFiles(expectedPath, "*.cs", SearchOption.AllDirectories).Any();
     }
 }

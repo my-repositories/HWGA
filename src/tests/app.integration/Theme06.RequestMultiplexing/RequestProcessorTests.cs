@@ -1,5 +1,5 @@
-using HWGA.Theme06.RequestMultiplexing;
 using FluentAssertions;
+using HWGA.Theme06.RequestMultiplexing;
 
 namespace HWGA.Theme06.RequestMultiplexing.Tests.Integration;
 

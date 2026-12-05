@@ -1,5 +1,5 @@
-using HWGA.Theme00.Initial.HardHelloWorld;
 using FluentAssertions;
+using HWGA.Theme00.Initial.HardHelloWorld;
 
 namespace HWGA.Tests.Unit.Theme00;
 
@@ -23,12 +23,12 @@ public class HelloWorldProgramTests
     public async Task Run_ShouldThrowException_WhenPrintingFails()
     {
         // Arrange
-        using var faultyWriter = new FaultyWriter(); 
+        using var faultyWriter = new FaultyWriter();
         var sut = new HelloWorldProgram(faultyWriter);
 
         // Act & Assert
         var action = () => sut.Start();
-        
+
         await action.Should().ThrowAsync<IOException>().WithMessage("Disk full");
     }
 }

@@ -22,8 +22,7 @@ public class PrintStrategyFactoryTests
         var strategy = PrintStrategyFactory.Instance.CreateIPrintStrategy();
 
         // Assert
-        strategy.Should().NotBeNull()
-                .And.BeOfType<PrintStrategyImplementation>();
+        strategy.Should().NotBeNull().And.BeOfType<PrintStrategyImplementation>();
     }
 
     [Fact]
@@ -32,7 +31,7 @@ public class PrintStrategyFactoryTests
         // Act
         var strategy = PrintStrategyFactory.Instance.CreateIPrintStrategy();
         var status = strategy.SetupPrinting();
-        
+
         // Assert
         status.StatusCode.Should().Be(0);
     }
@@ -43,7 +42,7 @@ public class PrintStrategyFactoryTests
         // Arrange
         var sut = PrintStrategyFactory.Instance;
         var mockStrategy = Substitute.For<IPrintStrategy>();
-        
+
         mockStrategy.SetupPrinting().Returns(new StatusCodeImplementation(-1));
 
         // Act
@@ -52,5 +51,4 @@ public class PrintStrategyFactoryTests
         // Assert
         action.Should().Throw<Exception>().WithMessage("Failed to initialize strategy");
     }
-
 }

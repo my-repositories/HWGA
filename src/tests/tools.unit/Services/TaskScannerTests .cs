@@ -1,7 +1,7 @@
-using HWGA.ReadmeUpdater.Services;
-using HWGA.ReadmeUpdater.Abstractions;
-using NSubstitute;
 using FluentAssertions;
+using HWGA.ReadmeUpdater.Abstractions;
+using HWGA.ReadmeUpdater.Services;
+using NSubstitute;
 
 namespace HWGA.ReadmeUpdater.Tests.Unit.Services;
 
@@ -15,16 +15,22 @@ public class TaskScannerTests : IDisposable
     {
         _tempRoot = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         _mockStrategy = Substitute.For<ITaskResolutionStrategy>();
-        
-        Directory.CreateDirectory(Path.Combine(_tempRoot, "src", "app", "Theme01.Basics", "Easy_Task1"));
-        Directory.CreateDirectory(Path.Combine(_tempRoot, "src", "app", "Theme01.Basics", "Medium_Task1"));
+
+        Directory.CreateDirectory(
+            Path.Combine(_tempRoot, "src", "app", "Theme01.Basics", "Easy_Task1")
+        );
+        Directory.CreateDirectory(
+            Path.Combine(_tempRoot, "src", "app", "Theme01.Basics", "Medium_Task1")
+        );
     }
 
     [Fact]
     public void ScanThemes_ShouldFindAndGroupTasksCorrectly()
     {
         // Arrange
-        _mockStrategy.IsResolved(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        _mockStrategy
+            .IsResolved(Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
+            .Returns(true);
         var sut = new TaskScanner(_mockStrategy, _levels);
 
         // Act

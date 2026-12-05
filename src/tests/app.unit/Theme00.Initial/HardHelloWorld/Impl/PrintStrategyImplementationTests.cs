@@ -1,8 +1,8 @@
-using NSubstitute;
 using FluentAssertions;
+using HWGA.Tests;
 using HWGA.Theme00.Initial.HardHelloWorld.Impl;
 using HWGA.Theme00.Initial.HardHelloWorld.Interfaces;
-using HWGA.Tests;
+using NSubstitute;
 
 namespace HWGA.Theme00.Initial.HardHelloWorld.Tests;
 
@@ -27,15 +27,15 @@ public class PrintStrategyImplementationTests
     {
         // Arrange
         var mockStream = Substitute.For<Stream>();
-        mockStream.CanWrite.Returns(false); 
-        
+        mockStream.CanWrite.Returns(false);
+
         var sut = new PrintStrategyImplementation(null);
 
         // Act
         var result = sut.SetupPrinting();
 
         // Assert
-        result.StatusCode.Should().BeInRange(-1, 0); 
+        result.StatusCode.Should().BeInRange(-1, 0);
     }
 
     [Theory]
@@ -68,7 +68,7 @@ public class PrintStrategyImplementationTests
     public void Print_ShouldReturnError_WhenSetupPrintingWasNotCalled()
     {
         // Arrange
-        var sut = new PrintStrategyImplementation(null); 
+        var sut = new PrintStrategyImplementation(null);
 
         var mockStringObj = Substitute.For<IHelloWorldString>();
         mockStringObj.GetHelloWorldString().Returns(new HelloWorldString("Test"));
@@ -77,7 +77,7 @@ public class PrintStrategyImplementationTests
         var result = sut.Print(mockStringObj);
 
         // Assert
-        result.StatusCode.Should().Be(0); 
+        result.StatusCode.Should().Be(0);
     }
 
     [Fact]
@@ -120,9 +120,9 @@ public class PrintStrategyImplementationTests
     public void SetupPrinting_ShouldReturnErrorStatus_WhenProviderThrows()
     {
         // Arrange
-        var sut = new PrintStrategyImplementation(
-            writer: null, 
-            consoleOutProvider: () => throw new Exception("Fake Error"));
+        var sut = new PrintStrategyImplementation(writer: null, consoleOutProvider: () =>
+            throw new Exception("Fake Error")
+        );
 
         // Act
         var result = sut.SetupPrinting();

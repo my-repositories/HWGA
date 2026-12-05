@@ -1,5 +1,5 @@
-using HWGA.ReadmeUpdater.Services;
 using FluentAssertions;
+using HWGA.ReadmeUpdater.Services;
 
 namespace HWGA.ReadmeUpdater.Tests.Integration;
 
@@ -14,15 +14,28 @@ public class ProgramIntegrationTests : IDisposable
         _readmePath = Path.Combine(_tempRoot, "README.md");
 
         var taskPath = Path.Combine(_tempRoot, "src", "app", "Theme01.CLR", "Easy_StackVsHeap");
-        var testPath = Path.Combine(_tempRoot, "src", "tests", "app.unit", "Theme01.CLR", "Easy_StackVsHeap");
-        
+        var testPath = Path.Combine(
+            _tempRoot,
+            "src",
+            "tests",
+            "app.unit",
+            "Theme01.CLR",
+            "Easy_StackVsHeap"
+        );
+
         Directory.CreateDirectory(taskPath);
         Directory.CreateDirectory(testPath);
 
         File.WriteAllText(Path.Combine(taskPath, "Solution.cs"), "public class Demo {}");
-        File.WriteAllText(Path.Combine(testPath, "SolutionTests.cs"), "[Fact] public void Test() {}");
-        
-        File.WriteAllText(_readmePath, "Intro\n<!-- PROGRESS_TABLE_START --><!-- PROGRESS_TABLE_END -->\nOutro");
+        File.WriteAllText(
+            Path.Combine(testPath, "SolutionTests.cs"),
+            "[Fact] public void Test() {}"
+        );
+
+        File.WriteAllText(
+            _readmePath,
+            "Intro\n<!-- PROGRESS_TABLE_START --><!-- PROGRESS_TABLE_END -->\nOutro"
+        );
     }
 
     [Fact]
@@ -51,7 +64,7 @@ public class ProgramIntegrationTests : IDisposable
 
     public void Dispose()
     {
-        if (Directory.Exists(_tempRoot)) 
+        if (Directory.Exists(_tempRoot))
             Directory.Delete(_tempRoot, true);
     }
 }

@@ -1,6 +1,6 @@
-using HWGA.Core;
-using FluentAssertions;
 using System.Text;
+using FluentAssertions;
+using HWGA.Core;
 
 namespace HWGA.Tests.Unit;
 
@@ -47,11 +47,13 @@ public class BaseProgramTests
         var result = _outputBuffer.ToString();
         var lines = result.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
 
-        lines.Should().ContainInOrder(
-            lines.First(l => l.Contains("Run")),
-            "WorkInProgress",
-            lines.First(l => l.Contains("Terminate"))
-        );
+        lines
+            .Should()
+            .ContainInOrder(
+                lines.First(l => l.Contains("Run")),
+                "WorkInProgress",
+                lines.First(l => l.Contains("Terminate"))
+            );
     }
 
     [Fact]
@@ -80,7 +82,9 @@ public class BaseProgramTests
 
         // Assert
         var result = _outputBuffer.ToString();
-        result.Should().Contain("ERROR with HWGA.Tests.Unit.BaseProgramTests+FailingProgram: Boom!");
+        result
+            .Should()
+            .Contain("ERROR with HWGA.Tests.Unit.BaseProgramTests+FailingProgram: Boom!");
         result.Should().Contain("Terminate");
     }
 }

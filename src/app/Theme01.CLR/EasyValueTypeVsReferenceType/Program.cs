@@ -45,10 +45,9 @@ public class Program(TextWriter output) : BaseProgram(output)
 
     private async Task Dump(PersonClass personClass, PersonStruct personStruct)
     {
-        await Output.WriteLineAsync
-        (
+        await Output.WriteLineAsync(
             $"personClass.Age = {personClass.Age} \t | \t "
-            + $"personStruct.Age = {personStruct.Age}"
+                + $"personStruct.Age = {personStruct.Age}"
         );
         await Output.WriteLineAsync(new string('=', 42));
     }

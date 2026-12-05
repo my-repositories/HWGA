@@ -1,7 +1,7 @@
-using HWGA.Core;
-using FluentAssertions;
-using NSubstitute;
 using System.Text.RegularExpressions;
+using FluentAssertions;
+using HWGA.Core;
+using NSubstitute;
 
 namespace HWGA.Tests.Integration;
 
@@ -13,17 +13,19 @@ public class RunnerIntegrationTests
         // 1. Arrange
         var provider = new AssemblyTypeProvider();
         using var sw = new StringWriter();
-        
+
         var types = provider.GetProgramTypes();
         var targetIndex = types.ToList().FindIndex(t => t.Name.Contains("HelloWorld")) + 1;
-        
+
         if (targetIndex <= 0)
         {
             targetIndex = 1;
         }
 
-        using var reader = new StringReader($"{targetIndex}{Environment.NewLine}exit{Environment.NewLine}");
-        
+        using var reader = new StringReader(
+            $"{targetIndex}{Environment.NewLine}exit{Environment.NewLine}"
+        );
+
         var app = new App(provider, sw, reader, ["exit"]);
         var programRunner = new MainProgram();
 
@@ -46,8 +48,10 @@ public class RunnerIntegrationTests
         // Arrange
         var provider = new AssemblyTypeProvider();
         using var sw = new StringWriter();
-        using var reader = new StringReader($"abc{Environment.NewLine}999{Environment.NewLine}exit{Environment.NewLine}");
-        
+        using var reader = new StringReader(
+            $"abc{Environment.NewLine}999{Environment.NewLine}exit{Environment.NewLine}"
+        );
+
         var app = new App(provider, sw, reader, ["exit"]);
         var sut = new MainProgram();
 
@@ -57,8 +61,8 @@ public class RunnerIntegrationTests
         // Assert
         var result = sw.ToString();
         var menuCount = Regex.Matches(result, "Enter a number of program:").Count;
-        
-        result.Should().Contain("Incorrect id!"); 
+
+        result.Should().Contain("Incorrect id!");
         result.Should().Contain("Goodbye!");
         menuCount.Should().BeInRange(2, 4);
     }
@@ -74,10 +78,10 @@ public class RunnerIntegrationTests
         // Arrange
         var provider = Substitute.For<ITypeProvider>();
         provider.GetProgramTypes().Returns(new List<Type> { typeof(ExplodingProgram) });
-        
+
         using var sw = new StringWriter();
         using var reader = new StringReader($"1{Environment.NewLine}exit{Environment.NewLine}");
-        
+
         var app = new App(provider, sw, reader, ["exit"]);
         var sut = new MainProgram();
 

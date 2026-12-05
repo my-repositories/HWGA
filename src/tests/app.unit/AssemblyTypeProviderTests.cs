@@ -1,5 +1,5 @@
-using HWGA.Core;
 using FluentAssertions;
+using HWGA.Core;
 
 namespace HWGA.Tests.Unit;
 

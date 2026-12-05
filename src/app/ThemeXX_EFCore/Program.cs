@@ -9,7 +9,7 @@ public class EFCoreProgram(TextWriter output) : BaseProgram(output)
     protected override async Task Run(string[] args)
     {
         using var db = new HWGADbContext();
-        await db.Database.MigrateAsync(); 
+        await db.Database.MigrateAsync();
 
         await db.Users.AddAsync(new User { Name = "Carl Johnson" });
         await db.SaveChangesAsync();

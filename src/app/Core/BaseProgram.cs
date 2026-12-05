@@ -18,7 +18,7 @@ public abstract class BaseProgram : IProgram
         await Output.WriteLineAsync($"{Environment.NewLine}Run {programName}...");
         try
         {
-            await Run(args);            
+            await Run(args);
         }
         catch (Exception ex)
         {

@@ -39,7 +39,7 @@ public class TestExistenceStrategyTests : IDisposable
         var theme = "Theme01";
         var task = "Task01";
         var sut = new TestExistenceStrategy(_tempTestsRoot);
-        
+
         Directory.CreateDirectory(Path.Combine(_tempTestsRoot, theme, task));
 
         // Act
@@ -69,7 +69,7 @@ public class TestExistenceStrategyTests : IDisposable
         var theme = "Theme01";
         var task = "Task01";
         var sut = new TestExistenceStrategy(_tempTestsRoot);
-        
+
         var deepDir = Path.Combine(_tempTestsRoot, theme, task, "Integration", "Mocks");
         Directory.CreateDirectory(deepDir);
         File.WriteAllText(Path.Combine(deepDir, "MyTest.cs"), "content");
@@ -83,7 +83,7 @@ public class TestExistenceStrategyTests : IDisposable
 
     public void Dispose()
     {
-        if (Directory.Exists(_tempTestsRoot)) 
+        if (Directory.Exists(_tempTestsRoot))
             Directory.Delete(_tempTestsRoot, true);
     }
 }

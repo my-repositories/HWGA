@@ -23,7 +23,6 @@ public class HelloWorldFactoryTests
         var result = HelloWorldFactory.Instance.CreateHelloWorld();
 
         // Assert
-        result.Should().NotBeNull()
-              .And.BeOfType<HelloWorldImplementation>();
+        result.Should().NotBeNull().And.BeOfType<HelloWorldImplementation>();
     }
 }

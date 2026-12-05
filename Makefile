@@ -7,8 +7,8 @@ test:
 	dotnet test src/HWGA.slnx
 
 format:
-	csharpier format .
-	dotnet format style .
+	csharpier format src/HWGA.slnx
+	dotnet format style src/HWGA.slnx
 
 install:
 	dotnet tool install -g csharpier

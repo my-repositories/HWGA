@@ -1,5 +1,5 @@
-using HWGA.ReadmeUpdater.Services;
 using FluentAssertions;
+using HWGA.ReadmeUpdater.Services;
 
 namespace HWGA.ReadmeUpdater.Tests.Integration.Services;
 
@@ -13,7 +13,7 @@ public class FileServiceIntegrationTests : IDisposable
         var root = FileService.FindProjectRoot("*.slnx");
         _originalReadmePath = Path.Combine(root, "README.md");
         _tempReadme = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}_README.md");
-        
+
         if (File.Exists(_originalReadmePath))
         {
             File.Copy(_originalReadmePath, _tempReadme, true);
@@ -32,7 +32,7 @@ public class FileServiceIntegrationTests : IDisposable
 
         // Assert
         var result = File.ReadAllText(_tempReadme);
-        
+
         result.Should().Contain("<!-- PROGRESS_TABLE_START -->");
         result.Should().Contain(testTable);
         result.Should().Contain("<!-- PROGRESS_TABLE_END -->");

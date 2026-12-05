@@ -1,6 +1,6 @@
+using FluentAssertions;
 using HWGA.ReadmeUpdater.Services;
 using HWGA.ReadmeUpdater.Strategies;
-using FluentAssertions;
 
 namespace HWGA.ReadmeUpdater.Tests.Integration.Strategies;
 
@@ -16,14 +16,16 @@ public class StrategyIntegrationTests
 
         const string theme = "Theme00.Initial";
         const string task = "HardHelloWorld";
-        
+
         var taskDir = Path.Combine(root, "src", "app", theme, task);
 
         // Act
         var result = sut.IsResolved(taskDir, theme, task);
 
         // Assert
-        result.Should().BeTrue($"тесты для {task} должны находиться по пути {unitTestsPath}/{theme}/{task}");
+        result
+            .Should()
+            .BeTrue($"тесты для {task} должны находиться по пути {unitTestsPath}/{theme}/{task}");
     }
 
     [Fact]
