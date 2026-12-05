@@ -21,7 +21,7 @@
 | Theme02.Async | 0/2 | 0/2 | 0/2 | 🟡 0/6 |
 | Theme03.Parallel | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
 | Theme04.Multithreading | 0/0 | 0/0 | 0/0 | 🟡 0/0 |
-| Theme05.Concurrent | 0/0 | 0/0 | 1/1 | ✅ 1/1 |
+| Theme05.Concurrent | 0/0 | 0/0 | 0/1 | 🟡 0/1 |
 <!-- PROGRESS_TABLE_END -->
 
 **Обозначения:**
