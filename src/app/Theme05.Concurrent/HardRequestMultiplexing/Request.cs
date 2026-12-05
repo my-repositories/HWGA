@@ -1,4 +1,4 @@
-namespace HWGA.Theme06.RequestMultiplexing;
+namespace HWGA.Theme05.Concurrent.HardRequestMultiplexing;
 
 public record Request(
     Guid Id,

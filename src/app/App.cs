@@ -1,4 +1,4 @@
-﻿using HWGA.Core;
+using HWGA.Core;
 
 namespace HWGA;
 
@@ -22,7 +22,7 @@ public class App : IApp
         _input = input;
         _commandsForTerminate = commandsForTerminate ?? ["quit", "exit"];
         _programTypesList = typeProvider.GetProgramTypes();
-        _factory = factory ?? (t => (IProgram)Activator.CreateInstance(t, _output));
+        _factory = factory ?? (t => (IProgram)(Activator.CreateInstance(t, _output) ?? throw new InvalidOperationException($"Cannot create instance of {t}")));
     }
 
     public async Task StartProgram(string programName)
@@ -33,7 +33,7 @@ public class App : IApp
             return;
         }
 
-        var program = _factory(programType);
+        var program = _factory(programType!);
         await program.Start();
     }
 

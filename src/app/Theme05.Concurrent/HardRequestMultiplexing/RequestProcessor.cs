@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace HWGA.Theme06.RequestMultiplexing;
+namespace HWGA.Theme05.Concurrent.HardRequestMultiplexing;
 
 public class RequestProcessor : IRequestProcessor
 {

@@ -6,7 +6,7 @@ namespace HWGA.ThemeXX_EFCore;
 
 public class EFCoreProgram(TextWriter output) : BaseProgram(output)
 {
-    protected override async Task Run(string[] args)
+    protected override async Task Run(string[]? args)
     {
         using var db = new HWGADbContext();
         await db.Database.MigrateAsync();

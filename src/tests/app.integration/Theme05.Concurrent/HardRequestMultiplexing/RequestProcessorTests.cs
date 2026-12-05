@@ -1,7 +1,7 @@
 using FluentAssertions;
-using HWGA.Theme06.RequestMultiplexing;
+using HWGA.Theme05.Concurrent.HardRequestMultiplexing;
 
-namespace HWGA.Theme06.RequestMultiplexing.Tests.Integration;
+namespace HWGA.Theme05.Concurrent.HardRequestMultiplexing.Tests.Integration;
 
 public class RequestProcessorTests : IAsyncLifetime
 {

@@ -36,14 +36,14 @@ RunAsync (background) ◄─────────────── ReadAsync
 - Proper use of `TaskCompletionSource<T>` for custom async coordination.
 - Cancellation-aware background loops with `await Task.Delay`.
 
-### Running the Smoke Test
+### Running the Demo
 
 ```bash
-dotnet run --project src/app/Theme06.RequestMultiplexing
+dotnet run --project src/app/HWGA.csproj
 ```
 
-### Unit Tests
+### Integration Tests
 
 ```bash
-dotnet test src/tests/app.integration/HWGA.Tests.Integration.csproj --filter "FullyQualifiedName~Theme06.RequestMultiplexing"
+dotnet test src/HWGA.slnx --filter "FullyQualifiedName~Theme05.Concurrent.HardRequestMultiplexing"
 ```
